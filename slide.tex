@@ -231,7 +231,7 @@ $largest \gets A[i], A[l], A[r] \text{中的最大值所在的索引}$ \\
         \hfill
         \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_3.png}
         
-        \vspace{0.5cm}
+        \vspace{0.3cm}
         
         % 第二行
         \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_4.png}
@@ -367,7 +367,9 @@ $A.\text{heap-size} \gets n$ \\
         \item \textbf{优先队列 (Priority Queue)}:
         \begin{itemize}
             \item 优先队列中的每个元素都有一个优先级, 高优先级的元素会比低优先级的元素先被取出.
+            \vspace{0.3cm}
             \item 支持插入元素、提取最大元素和查看最大元素等操作.
+            \vspace{0.3cm}
             \item 应用: 操作系统任务调度等.
         \end{itemize}
     \end{itemize}
@@ -385,6 +387,56 @@ $A.\text{heap-size} \gets n$ \\
     \caption{不同实现方式下插入与提取操作的时间复杂度对比}
     \label{tab:priority_impl}
     \end{table}
+    
+\end{frame}
+
+\begin{frame}{堆/堆排序的应用}
+    \begin{itemize}
+    \item \textbf{Top K问题}
+    \begin{itemize}
+        \item 问题描述: 给定一个包含 $n$ 个元素的数组, 找出其中最大的 $K$ 个元素.
+        
+        \vspace{0.3cm}
+        \item 方法: 1.先用前 $K$ 个元素建立一个小顶堆,堆顶是这 $K$ 个元素中最小的.
+
+        2.遍历剩余的元素.对于每个元素,如果它比堆顶元素大,就用它替换堆顶元素,然后对堆进行向下调整.
+
+        3.遍历完成后,堆中剩下的就是最大的 $K$ 个元素.
+        
+        \vspace{0.3cm}
+        \item 这种方法的时间复杂度是 $O(n \log K)$,空间复杂度是 $O(K)$,非常适合处理海量数据(因为 $K$ 远小于 $n$).
+        
+        \vspace{0.3cm}
+        \item 应用场景: 热度排行榜、搜索引擎结果排序等.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{堆/堆排序的应用}
+    \begin{itemize}
+        \item \textbf{实时数据流的中位数}
+        \begin{itemize}
+        \item 问题描述: 设计一个数据结构, 能够高效地从一个动态变化的数据流中获取中位数.
+        \vspace{0.3cm}
+        \item 此问题的经典解法是使用 两个堆：一个最大堆和一个最小堆.
+
+        \begin{itemize}
+        \item 最大堆存放数据流中较小的一半数据,堆顶是这一半数据的最大值.
+
+        \item 最小堆存放数据流中较大的一半数据,堆顶是这一半数据的最小值.
+
+        \item 当总数为奇数时,让最大堆多一个元素.
+        \end{itemize}
+        \vspace{0.3cm}
+        \item 计算中位数：如果两个堆大小相等,则中位数 = (最大堆堆顶 + 最小堆堆顶) / 2; 如果最大堆比最小堆多一个元素,则中位数 = 最大堆堆顶.
+        
+        \vspace{0.3cm}
+        \item 添加新元素：如果新元素小于等于最大堆堆顶,则放入最大堆；否则放入最小堆. 放入后检查平衡,如果不满足,则从一个堆的堆顶弹出元素,放入另一个堆.
+
+        \vspace{0.3cm}
+        \item 应用场景：实时计算股票交易价格的中位数、实时分析数据包延迟的中位数等.
+        \end{itemize}
+    \end{itemize}
     
 \end{frame}
 

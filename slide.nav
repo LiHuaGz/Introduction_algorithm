@@ -55,13 +55,17 @@
 \headcommand {\sectionentry {7}{堆/堆排序的应用}{18}{堆/堆排序的应用}{0}}
 \headcommand {\slideentry {7}{0}{1}{18/18}{}{0}}
 \headcommand {\beamer@framepages {18}{18}}
-\headcommand {\beamer@sectionpages {18}{18}}
-\headcommand {\beamer@subsectionpages {18}{18}}
-\headcommand {\sectionentry {8}{排序算法比较}{19}{排序算法比较}{0}}
-\headcommand {\slideentry {8}{0}{1}{19/19}{}{0}}
+\headcommand {\slideentry {7}{0}{2}{19/19}{}{0}}
 \headcommand {\beamer@framepages {19}{19}}
-\headcommand {\beamer@partpages {1}{19}}
-\headcommand {\beamer@subsectionpages {19}{19}}
-\headcommand {\beamer@sectionpages {19}{19}}
-\headcommand {\beamer@documentpages {19}}
-\headcommand {\gdef \inserttotalframenumber {19}}
+\headcommand {\slideentry {7}{0}{3}{20/20}{}{0}}
+\headcommand {\beamer@framepages {20}{20}}
+\headcommand {\beamer@sectionpages {18}{20}}
+\headcommand {\beamer@subsectionpages {18}{20}}
+\headcommand {\sectionentry {8}{排序算法比较}{21}{排序算法比较}{0}}
+\headcommand {\slideentry {8}{0}{1}{21/21}{}{0}}
+\headcommand {\beamer@framepages {21}{21}}
+\headcommand {\beamer@partpages {1}{21}}
+\headcommand {\beamer@subsectionpages {21}{21}}
+\headcommand {\beamer@sectionpages {21}{21}}
+\headcommand {\beamer@documentpages {21}}
+\headcommand {\gdef \inserttotalframenumber {21}}

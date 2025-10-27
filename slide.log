@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.8)  27 OCT 2025 13:47
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.8)  27 OCT 2025 22:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1106,6 +1106,14 @@ Overfull \vbox (14.59305pt too high) detected at line 328
 [19
 
 ]
+
+[20
+
+]
+
+[21
+
+]
 \tf@nav=\write6
 \openout6 = `slide.nav'.
 
@@ -1124,12 +1132,12 @@ Package rerunfilecheck Info: File `slide.out' has not changed.
 (rerunfilecheck)             Checksum: 97A65B524B7830EC54123F8413B88C37;1288.
  ) 
 Here is how much of TeX's memory you used:
- 28350 strings out of 475796
- 627307 string characters out of 5772564
- 1001973 words of memory out of 5000000
- 50653 multiletter control sequences out of 15000+600000
- 585494 words of font info for 116 fonts, out of 8000000 for 9000
+ 28416 strings out of 475796
+ 630249 string characters out of 5772564
+ 1003973 words of memory out of 5000000
+ 50716 multiletter control sequences out of 15000+600000
+ 585510 words of font info for 118 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  128i,16n,123p,414b,798s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on slide.pdf (19 pages).
+Output written on slide.pdf (21 pages).
