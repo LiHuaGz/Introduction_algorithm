@@ -1,0 +1,8 @@
+\beamer@sectionintoc {1}{引言 (Introduction)}{2}{0}{1}
+\beamer@sectionintoc {2}{插入排序(Insertion Sort)}{3}{0}{2}
+\beamer@sectionintoc {3}{归并排序(Merge Sort)}{4}{0}{3}
+\beamer@sectionintoc {4}{堆数据结构 (The Heap Data Structure)}{7}{0}{4}
+\beamer@sectionintoc {5}{建立最大堆 (Building a Heap)}{12}{0}{5}
+\beamer@sectionintoc {6}{堆排序算法 (The Heapsort Algorithm)}{15}{0}{6}
+\beamer@sectionintoc {7}{堆/堆排序的应用}{18}{0}{7}
+\beamer@sectionintoc {8}{排序算法比较}{19}{0}{8}

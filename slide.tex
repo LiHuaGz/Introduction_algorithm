@@ -1,0 +1,418 @@
+\documentclass{beamer}
+
+
+% 主题与字体设置
+\usetheme{Madrid}
+\usefonttheme{professionalfonts} % 让数学公式使用原生字体
+\usepackage{lmodern} % 更美观的数学和文本字体
+% \usepackage{newtxtext, newtxmath} % 若想更接近论文风格可用此行替换 lmodern
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs} % 提供 \toprule, \midrule, \bottomrule 等命令
+\usepackage[ruled, vlined, linesnumbered]{algorithm2e}
+\usepackage{ctex} % 中文支持
+% 可选:放大公式字号
+% \setbeamerfont{equation}{size=\large}
+
+\title{堆排序 (Heapsort)}
+\author{林立康}
+\date{\today}
+
+\begin{document}
+
+\frame{\titlepage}
+
+%------------------------------------------------
+\section{引言 (Introduction)}
+%------------------------------------------------
+
+\begin{frame}{内容概要}
+    \begin{itemize}
+        \item 插入排序(Insertion Sort) \& 归并排序(Merge Sort) 回顾
+        \item 堆 (Heap)
+        \item 堆排序 (Heapsort)  
+        \item 应用      
+    \end{itemize}
+\end{frame}
+
+
+%--------------------------------------
+\section{插入排序(Insertion Sort)}
+%--------------------------------------
+\begin{frame}{插入排序回顾}
+    \textbf{插入排序算法步骤}:
+    \begin{itemize}
+        \item 从第二个元素开始, 将当前元素与其前面的已排序部分从右向左依次进行比较.
+    \end{itemize}
+    \vfill
+    \textbf{时间复杂度}:
+    \begin{itemize}
+        \item 最佳情况: $O(n)$ (当输入数组已经有序时)
+        \item 最坏情况: $O(n^2)$ (当输入数组是逆序时)
+    \end{itemize}
+    \vfill
+    \textbf{空间复杂度}: $O(1)$ (原地排序)
+        \begin{figure}
+        \centering
+        \includegraphics[width=0.8\textwidth]{./figure/insertion_sort.png}
+        \caption{插入排序示例}
+    \end{figure}
+\end{frame}
+
+%--------------------------------------
+\section{归并排序(Merge Sort)}
+%--------------------------------------
+\begin{frame}{归并排序回顾}
+    \textbf{归并排序算法步骤}:
+    \begin{enumerate}
+        \item 将数组递归地分成两半, 直到每个子数组只包含一个元素.
+        \item 合并两个已排序的子数组, 形成一个更大的已排序数组.
+    \end{enumerate}
+
+    \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm}[H]
+    \caption{\texttt{MERGE-SORT(A,  p, r)}}
+    \If{$p \geq r$}{
+        \Return \ // 零个或一个元素？
+    }
+    $q \gets \lfloor (p + r)/2 \rfloor$ \ // $A[p:r]$ 的中点\\
+    \texttt{MERGE-SORT(A, p, q)} \ // 递归排序 $A[p:q]$\\
+    \texttt{MERGE-SORT(A, q + 1, r)} \ // 递归排序 $A[q+1:r]$\\
+    \texttt{MERGE(A, p, q, r)} \    // 将 $A[p:q]$ 和 $A[q+1:r]$ 合并到 $A[p:r]$ 中
+    \end{algorithm}
+    }
+    \end{center}
+\end{frame}
+
+\begin{frame}{归并排序过程图解}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth]{./figure/merge_sort.png}
+\end{figure}
+\end{frame}
+
+
+\begin{frame}{归并排序性能分析}
+    \textbf{时间复杂度}:
+    由于$ T(n) = 2T(n/2) + \Theta(n) $, 因此时间复杂度为$O(n \log n)$
+
+    \textbf{空间复杂度}: $O(n)$ (需要额外的存储空间用于合并)
+
+    \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm}[H]
+    \caption{\texttt{MERGE-SORT(A,  p, r)}}
+    \If{$p \geq r$}{
+        \Return \ // 零个或一个元素？
+    }
+    $q \gets \lfloor (p + r)/2 \rfloor$ \ // $A[p:r]$ 的中点\\
+    \texttt{MERGE-SORT(A, p, q)} \ // 递归排序 $A[p:q]$\\
+    \texttt{MERGE-SORT(A, q + 1, r)} \ // 递归排序 $A[q+1:r]$\\
+    \texttt{MERGE(A, p, q, r)} \    // 将 $A[p:q]$ 和 $A[q+1:r]$ 合并到 $A[p:r]$ 中
+    \end{algorithm}
+    }
+    \end{center}
+\end{frame}
+
+%------------------------------------------------
+\section{堆数据结构 (The Heap Data Structure)}
+%------------------------------------------------
+
+\begin{frame}{什么是堆 (Heap)?}
+    \begin{itemize}
+        \item 堆是一个可以被视为完全二叉树的数组对象.
+        \item 我们可以用一个一维数组来高效地表示堆.
+    \end{itemize}
+    \textbf{数组索引关系(基于1-索引):}
+    \begin{itemize}
+        \item PARENT(i) = $\lfloor i/2 \rfloor$
+        \item LEFT(i) = $2i$
+        \item RIGHT(i) = $2i+1$
+    \end{itemize}
+    \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.7\textwidth]{./figure/heap.png}
+            \caption{堆的数组表示}
+        \end{figure}
+    \end{center}
+\end{frame}
+
+\begin{frame}{最大堆 (Max-Heap)}
+    \textbf{定义:} 最大堆是指,  除了根节点之外的所有节点 $i$, 都必须满足:
+    $$ A[\text{PARENT}(i)] \ge A[i] $$
+    \begin{itemize}
+        \item 任意一个节点的值都 \textbf{不大于} 其父节点的值.
+        \item 堆中的最大元素存储在根节点 $A[1]$.
+    \end{itemize}
+    \begin{figure}
+        \includegraphics[width=0.7\textwidth]{./figure/heap.png}
+        \caption{最大堆示例}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{堆排序算法步骤}
+    \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm}[H]
+    \caption{\texttt{HEAPSORT(A,  n)}}
+    \texttt{BUILD-MAX-HEAP(A,  n)}\\
+    \For{$i \gets n$ \textbf{downto} $2$}{
+        \text{交换} $A[1]$ \text{和} $A[i]$ \\
+        $A.\text{heap-size} \gets A.\text{heap-size} - 1$ \\
+        \texttt{MAX-HEAPIFY(A,  1)}
+    }
+    \end{algorithm}
+    }
+    \end{center}
+    \vfill
+    \begin{enumerate}
+        \item \textbf{建堆}: 对输入数组调用 \texttt{BUILD-MAX-HEAP(A)}.执行后, 数组中的最大元素位于根节点 $A[1]$.
+        \item \textbf{循环}: 从 $i=n$ 到 $2$ 进行迭代:
+        \begin{itemize}
+            \item \textbf{交换}: 交换 $A[1]$ (当前堆的最大元素) 和 $A[i]$.
+            \item \textbf{出堆}: 将堆的大小减一 (逻辑上将 $A[i]$ 从堆中移除).
+            \item \textbf{维护}: 对新的根节点 $A[1]$ 调用 \texttt{MAX-HEAPIFY(A,  1)} 以修复可能被破坏的最大堆性质.
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{关键操作 I: 维护堆性质 - MAX-HEAPIFY}
+    \textbf{目标:} 修正堆中一个可能存在的"瑕疵".
+    \vfill
+    \textbf{前提:}
+    假设节点 $i$ 的左右子树都已经是最大堆, 但 $A[i]$ 可能小于其子节点.
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\textwidth]{./figure/max_heapify.png}
+        \caption{MAX-HEAPIFY 操作示例}
+    \end{figure}
+
+\end{frame}
+
+\begin{frame}{关键操作 I: 维护堆性质 - MAX-HEAPIFY}
+    \begin{alertblock}{核心思想}
+        在节点$i$、其左孩子、其右孩子三者中找到值最大的一个, 如果不是节点$i$,则交换, 并对被交换的孩子节点递归调用\texttt{MAX-HEAPIFY}.
+    \end{alertblock}
+    \vfill
+    \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm}[H]
+\caption{\texttt{MAX-HEAPIFY(A,  i)}}
+$l \gets (A, i) \text{的左节点}$ \\
+$r \gets (A, i) \text{的右节点}$ \\
+$largest \gets A[i], A[l], A[r] \text{中的最大值所在的索引}$ \\
+\If{$\text{largest} \neq i$}{
+    $\text{交换} A[i] \text{和} A[\text{largest}]$ \\
+    $\texttt{MAX-HEAPIFY(A,  largest)}$
+}
+\end{algorithm}
+    }
+    \end{center}
+    \vfill
+\textbf{时间复杂度:} $O(\log n)$ 或 $O(h)$, 其中 $h$ 是节点$i$的高度.
+\end{frame}
+
+
+%------------------------------------------------
+\section{建立最大堆 (Building a Heap)}
+%------------------------------------------------
+
+\begin{frame}{关键操作 II: 建立最大堆 - BUILD-MAX-HEAP}
+    \textbf{目标:} 将一个无序的输入数组转换成一个最大堆.
+    % 2*3排列的子图
+    \begin{figure}
+        \centering
+        % 第一行
+        \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_1.png}
+        \hfill
+        \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_2.png}
+        \hfill
+        \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_3.png}
+        
+        \vspace{0.5cm}
+        
+        % 第二行
+        \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_4.png}
+        \hfill
+        \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_5.png}
+        \hfill
+        \includegraphics[width=0.32\textwidth]{./figure/build_max_heap_6.png}
+        
+        \caption{堆排序步骤图解}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{关键操作 II: 建立最大堆 - BUILD-MAX-HEAP}
+    \textbf{思路:} 自底向上 (Bottom-up) 的方法.
+    \begin{enumerate}
+        \item 找到最后一个非叶子节点.数组 $A[1..n]$ 的叶子节点是 $A[\lfloor n/2 \rfloor+1],  \dots,  A[n]$.
+        \item 从最后一个非叶子节点开始, 直到根节点, 依次调用 \texttt{MAX-HEAPIFY}.
+    \end{enumerate}
+    \vfill
+    \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm*}[H]
+\caption{\texttt{BUILD-MAX-HEAP(A,  n)}}
+$A.\text{heap-size} \gets n$ \\
+\For{$i \gets \lfloor n/2 \rfloor$ \textbf{downto} $1$}{
+    $\texttt{MAX-HEAPIFY(A,  i)}$
+}
+\end{algorithm*}
+    }
+    \end{center}
+\end{frame}
+
+\begin{frame}{关键操作 II: 建立最大堆 - BUILD-MAX-HEAP}
+    \textbf{时间复杂度分析:}
+    \begin{itemize}
+        \item 对于高度为 $h$ 的节点, 调用 \texttt{MAX-HEAPIFY} 的时间复杂度为 $O(h)$.
+        \item 树中高度为 $h$ 的节点数最多为 $\lceil \frac{n}{2^{h+1}} \rceil$.
+        \item 总时间复杂度为:
+        \[
+            \sum_{h=0}^{\lfloor \log n \rfloor} \lceil \frac{n}{2^{h+1}} \rceil ch \leq \sum_{h=0}^{\lfloor \log n \rfloor} \frac{n}{2^h}ch 
+            \leq cn \sum_{h=0}^{\infty} \frac{h}{2^h}= O(n)
+        \]
+    \end{itemize}
+    \vfill
+    \textbf{结论:} \texttt{BUILD-MAX-HEAP} 的时间复杂度是线性时间 $O(n)$.
+    \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm*}[H]
+    \caption{\texttt{BUILD-MAX-HEAP(A,  n)}}
+    $A.\text{heap-size} \gets n$ \\
+    \For{$i \gets \lfloor n/2 \rfloor$ \textbf{downto} $1$}{
+        $\texttt{MAX-HEAPIFY(A,  i)}$
+    }
+    \end{algorithm*}
+    }
+    \end{center}
+\end{frame}
+
+%------------------------------------------------
+\section{堆排序算法 (The Heapsort Algorithm)}
+%------------------------------------------------
+
+\begin{frame}{堆排序算法步骤}
+    \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm}[H]
+    \caption{\texttt{HEAPSORT(A,  n)}}
+    \texttt{BUILD-MAX-HEAP(A,  n)}\\
+    \For{$i \gets n$ \textbf{downto} $2$}{
+        \text{交换} $A[1]$ \text{和} $A[i]$ \\
+        $A.\text{heap-size} \gets A.\text{heap-size} - 1$ \\
+        \texttt{MAX-HEAPIFY(A,  1)}
+    }
+    \end{algorithm}
+    }
+    \end{center}
+    \vfill
+    \begin{enumerate}
+        \item \textbf{建堆}: 对输入数组调用 \texttt{BUILD-MAX-HEAP(A)}.执行后, 数组中的最大元素位于根节点 $A[1]$.
+        \item \textbf{循环}: 从 $i=n$ 到 $2$ 进行迭代:
+        \begin{itemize}
+            \item \textbf{交换}: 交换 $A[1]$ (当前堆的最大元素) 和 $A[i]$.
+            \item \textbf{出堆}: 将堆的大小减一 (逻辑上将 $A[i]$ 从堆中移除).
+            \item \textbf{维护}: 对新的根节点 $A[1]$ 调用 \texttt{MAX-HEAPIFY(A,  1)} 以修复可能被破坏的最大堆性质.
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{堆排序过程图解}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth]{./figure/heapsort.png}
+\end{figure}
+\end{frame}
+
+
+\begin{frame}{堆排序性能分析}
+        \begin{center}
+    \scalebox{0.8}{
+    \begin{algorithm}[H]
+    \caption{\texttt{HEAPSORT(A,  n)}}
+    \texttt{BUILD-MAX-HEAP(A,  n)}\\
+    \For{$i \gets n$ \textbf{downto} $2$}{
+        \text{交换} $A[1]$ \text{和} $A[i]$ \\
+        $A.\text{heap-size} \gets A.\text{heap-size} - 1$ \\
+        \texttt{MAX-HEAPIFY(A,  1)}
+    }
+    \end{algorithm}
+    }
+    \end{center}
+    \begin{itemize}
+        \item \textbf{建堆 (BUILD-MAX-HEAP)}:
+        \begin{itemize}
+            \item 需要 $O(n)$ 时间.
+        \end{itemize}
+        \vfill
+        \item \textbf{循环部分}:
+        \begin{itemize}
+            \item 循环执行了 $n-1$ 次.
+            \item 每次循环中, \texttt{MAX-HEAPIFY} 的调用需要 $O(\log n)$ 时间.
+        \end{itemize}
+        \vfill
+        \item \textbf{总时间复杂度}:
+        $$ T(n) = O(n) + (n-1) \times O(\log n) = O(n \log n) $$
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{堆/堆排序的应用}
+%------------------------------------------------
+\begin{frame}{堆/堆排序的应用}
+    \begin{itemize}
+        \item \textbf{优先队列 (Priority Queue)}:
+        \begin{itemize}
+            \item 优先队列中的每个元素都有一个优先级, 高优先级的元素会比低优先级的元素先被取出.
+            \item 支持插入元素、提取最大元素和查看最大元素等操作.
+            \item 应用: 操作系统任务调度等.
+        \end{itemize}
+    \end{itemize}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+    \toprule
+    实现方式 & 插入操作 & 提取操作 \\
+    \midrule
+    无序列表 & \( O(1) \) & \( O(n) \)\\
+    有序列表 & \( O(n) \) & \( O(1) \) \\
+    二叉堆 & \( O(\log n) \) & \( O(\log n) \) \\
+    \bottomrule
+    \end{tabular}
+    \caption{不同实现方式下插入与提取操作的时间复杂度对比}
+    \label{tab:priority_impl}
+    \end{table}
+    
+\end{frame}
+
+
+%------------------------------------------------
+\section{排序算法比较}
+%------------------------------------------------
+\begin{frame}{总结}
+    \begin{itemize}
+    \item \textbf{插入排序、归并排序与堆排序比较:}
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{lccc}
+        \toprule
+         & 插入排序 & 归并排序 & 堆排序 \\ 
+        \midrule
+        时间复杂度(最坏) & $\Theta(n^2)$ & $\Theta(n \log n)$ & $O(n \log n)$ \\ 
+        时间复杂度(平均) & $\Theta(n^2)$ & $\Theta(n \log n)$ & - \\
+        空间复杂度 & $O(1)$ & $O(n)$ & $O(1)$ \\
+        \bottomrule
+        \end{tabular}
+        \caption{排序算法时间复杂度比较}
+    \end{table}
+    \item \textbf{堆排序的优缺点}
+    \begin{itemize}
+        \item 优点: 原地排序, 时间复杂度稳定在 $O(n \log n)$.
+        \item 缺点: 在“下沉”操作中,算法需要比较父节点(索引 $i$)和它的子节点(索引 $2i$ 和 $2i+1$).当 $i$ 增大时,父子节点在数组中的物理内存地址会相距很远.现代CPU依赖高速缓存(Cache)来加速内存访问.它们倾向于一次性加载连续的内存块(Cache Line). 因此实际运行速度可能不如快速排序等其他算法.
+    \end{itemize}
+    \end{itemize}
+\end{frame}
+\end{document}
